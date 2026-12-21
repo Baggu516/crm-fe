@@ -1,5 +1,7 @@
+const apiBase = String(import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
+
 export async function api(path, { method = "GET", body } = {}) {
-  const response = await fetch(path, {
+  const response = await fetch(`${apiBase}${path}`, {
     method,
     credentials: "include",
     headers: body ? { "Content-Type": "application/json" } : undefined,
